@@ -95,3 +95,55 @@ $string['error_choice_not_in_course'] = 'Die Choice-Aktivität gehört nicht zum
 $string['service_add_question'] = 'Fügt eine Frage zu einem Quiz hinzu.';
 $string['service_update_question'] = 'Aktualisiert eine Frage in einem Quiz (Inhalt und/oder Position).';
 $string['service_delete_question'] = 'Löscht eine Frage aus einem Quiz und der Question Bank.';
+
+// Gruppe - erstellen / aktualisieren / löschen / Mitglieder.
+$string['param_group_name'] = 'Gruppenname';
+$string['param_group_description'] = 'Gruppenbeschreibung (HTML erlaubt)';
+$string['param_group_enrolmentkey'] = 'Einschreibeschlüssel für die Gruppe (optional)';
+$string['param_group_visibility'] = 'Sichtbarkeit der Gruppe (0 = alle, 1 = Mitglieder, 2 = eigene, 3 = keine)';
+$string['param_group_participation'] = 'Teilnahme-Modus (1 = aktiviert, 0 = deaktiviert)';
+$string['param_group_idnumber'] = 'ID-Nummer der Gruppe (optional)';
+$string['param_groupid'] = 'Gruppen-ID';
+$string['param_groupid_update'] = 'ID der zu aktualisierenden Gruppe';
+$string['param_groupid_delete'] = 'ID der zu löschenden Gruppe';
+$string['param_userid'] = 'Benutzer-ID';
+$string['return_groupid'] = 'ID der neu erstellten Gruppe';
+$string['success_group_created'] = 'Gruppe erfolgreich erstellt.';
+$string['success_group_updated'] = 'Gruppe erfolgreich aktualisiert.';
+$string['success_group_deleted'] = 'Gruppe erfolgreich gelöscht.';
+$string['success_member_added'] = 'Benutzer erfolgreich zur Gruppe hinzugefügt.';
+$string['success_member_removed'] = 'Benutzer erfolgreich aus der Gruppe entfernt.';
+$string['error_group_not_in_course'] = 'Die Gruppe (ID {$a->groupid}) gehört nicht zum Kurs (ID {$a->courseid}).';
+$string['error_user_not_enrolled'] = 'Der Benutzer (ID {$a->userid}) ist nicht im Kurs (ID {$a->courseid}) eingeschrieben.';
+$string['service_create_group'] = 'Erstellt eine Gruppe in einem Kurs.';
+$string['service_update_group'] = 'Aktualisiert eine Gruppe in einem Kurs.';
+$string['service_delete_group'] = 'Löscht eine Gruppe aus einem Kurs.';
+$string['service_add_member_to_group'] = 'Fügt einen Benutzer zu einer Gruppe hinzu.';
+$string['service_remove_member_from_group'] = 'Entfernt einen Benutzer aus einer Gruppe.';
+
+// Choicegroup (Gruppenwahl) - erstellen / aktualisieren / löschen.
+$string['param_choicegroup_name'] = 'Name der Gruppenwahl-Aktivität';
+$string['param_choicegroup_groupid'] = 'Eine Gruppen-ID, die als Auswahlmöglichkeit angeboten wird';
+$string['param_choicegroup_groupids'] = 'Liste der Gruppen-IDs, die als Auswahlmöglichkeiten angeboten werden';
+$string['param_choicegroup_multipleenrollments'] = 'Einschreibung in mehrere Gruppen erlauben (1 = ja, 0 = nein)';
+$string['param_choicegroup_showresults'] = 'Ergebnisse anzeigen (0 = nie, 1 = nach Antwort, 2 = nach Schließung, 3 = immer)';
+$string['param_choicegroup_allowupdate'] = 'Auswahl ändern erlauben (1 = ja, 0 = nein)';
+$string['param_choicegroup_timeopen'] = 'Öffnungszeit als Unix-Timestamp (0 = sofort)';
+$string['param_choicegroup_timeclose'] = 'Schließungszeit als Unix-Timestamp (0 = kein Limit)';
+$string['param_cmid_choicegroup'] = 'Course-Module-ID der Gruppenwahl-Aktivität';
+$string['param_cmid_choicegroup_delete'] = 'Course-Module-ID der zu löschenden Gruppenwahl-Aktivität';
+$string['return_choicegroupid'] = 'ID der neu erstellten Gruppenwahl-Aktivität';
+$string['error_choicegroup_min_groups'] = 'Eine Gruppenwahl-Aktivität benötigt mindestens eine Gruppe.';
+$string['error_choicegroup_not_in_course'] = 'Die Gruppenwahl (CM-ID {$a->cmid}) gehört nicht zum Kurs (ID {$a->courseid}).';
+$string['success_choicegroup_created'] = 'Gruppenwahl-Aktivität erfolgreich erstellt.';
+$string['success_choicegroup_updated'] = 'Gruppenwahl-Aktivität erfolgreich aktualisiert.';
+$string['success_choicegroup_deleted'] = 'Gruppenwahl-Aktivität erfolgreich gelöscht.';
+$string['service_create_choicegroup'] = 'Erstellt eine Gruppenwahl-Aktivität in einem Kursabschnitt.';
+$string['service_update_choicegroup'] = 'Aktualisiert eine Gruppenwahl-Aktivität.';
+$string['service_delete_choicegroup'] = 'Löscht eine Gruppenwahl-Aktivität aus einem Kurs.';
+
+// Universelles Modul-Löschen.
+$string['param_cmid_delete'] = 'Course-Module-ID der zu löschenden Aktivität';
+$string['error_cm_not_in_course'] = 'Das Course-Modul (CM-ID {$a->cmid}) gehört nicht zum Kurs (ID {$a->courseid}).';
+$string['success_module_deleted'] = 'Aktivität erfolgreich gelöscht.';
+$string['service_delete_module'] = 'Löscht ein beliebiges Course-Modul anhand von Kurs-ID und CM-ID.';

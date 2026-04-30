@@ -93,4 +93,73 @@ $functions = [
         "type" => "write",
         "ajax" => true,
     ],
+
+    // Group management.
+    "local_course_api_create_group" => [
+        "classname" => 'local_courseapi\external\create_group',
+        "methodname" => "execute",
+        "description" => "Creates a group in a course.",
+        "type" => "write",
+        "ajax" => true,
+    ],
+    "local_course_api_update_group" => [
+        "classname" => 'local_courseapi\external\update_group',
+        "methodname" => "execute",
+        "description" => "Updates a group in a course.",
+        "type" => "write",
+        "ajax" => true,
+    ],
+    "local_course_api_delete_group" => [
+        "classname" => 'local_courseapi\external\delete_group',
+        "methodname" => "execute",
+        "description" => "Deletes a group from a course.",
+        "type" => "write",
+        "ajax" => true,
+    ],
+    "local_course_api_add_member_to_group" => [
+        "classname" => 'local_courseapi\external\add_member_to_group',
+        "methodname" => "execute",
+        "description" => "Adds a user to a group.",
+        "type" => "write",
+        "ajax" => true,
+    ],
+    "local_course_api_remove_member_from_group" => [
+        "classname" => 'local_courseapi\external\remove_member_from_group',
+        "methodname" => "execute",
+        "description" => "Removes a user from a group.",
+        "type" => "write",
+        "ajax" => true,
+    ],
+
+    // Choicegroup (Gruppenwahl) management.
+    "local_course_api_create_choicegroup" => [
+        "classname"   => 'local_courseapi\external\create_choicegroup',
+        "methodname"  => "execute",
+        "description" => "Creates a choicegroup (group choice) activity in a course section.",
+        "type"        => "write",
+        "ajax"        => true,
+    ],
+    "local_course_api_update_choicegroup" => [
+        "classname"   => 'local_courseapi\external\update_choicegroup',
+        "methodname"  => "execute",
+        "description" => "Updates a choicegroup (group choice) activity.",
+        "type"        => "write",
+        "ajax"        => true,
+    ],
+    "local_course_api_delete_choicegroup" => [
+        "classname"   => 'local_courseapi\external\delete_choicegroup',
+        "methodname"  => "execute",
+        "description" => "Deletes a choicegroup (group choice) activity from a course.",
+        "type"        => "write",
+        "ajax"        => true,
+    ],
+
+    // Universal module delete.
+    "local_course_api_delete_module" => [
+        "classname"   => 'local_courseapi\external\delete_module',
+        "methodname"  => "execute",
+        "description" => "Deletes any course module by course ID and CM ID.",
+        "type"        => "write",
+        "ajax"        => true,
+    ],
 ];

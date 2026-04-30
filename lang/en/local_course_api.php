@@ -95,3 +95,55 @@ $string['error_choice_not_in_course'] = 'Choice activity does not belong to the 
 $string['service_add_question'] = 'Adds a question to a quiz.';
 $string['service_update_question'] = 'Updates a question in a quiz (content and/or position).';
 $string['service_delete_question'] = 'Deletes a question from a quiz and the question bank.';
+
+// Group - create / update / delete / members.
+$string['param_group_name'] = 'Group name';
+$string['param_group_description'] = 'Group description (HTML allowed)';
+$string['param_group_enrolmentkey'] = 'Enrolment key for the group (optional)';
+$string['param_group_visibility'] = 'Group visibility (0 = all, 1 = members, 2 = own, 3 = none)';
+$string['param_group_participation'] = 'Participation mode (1 = enabled, 0 = disabled)';
+$string['param_group_idnumber'] = 'ID number for the group (optional)';
+$string['param_groupid'] = 'Group ID';
+$string['param_groupid_update'] = 'ID of the group to update';
+$string['param_groupid_delete'] = 'ID of the group to delete';
+$string['param_userid'] = 'User ID';
+$string['return_groupid'] = 'ID of the new group';
+$string['success_group_created'] = 'Group successfully created.';
+$string['success_group_updated'] = 'Group successfully updated.';
+$string['success_group_deleted'] = 'Group successfully deleted.';
+$string['success_member_added'] = 'User successfully added to the group.';
+$string['success_member_removed'] = 'User successfully removed from the group.';
+$string['error_group_not_in_course'] = 'Group (ID {$a->groupid}) does not belong to course (ID {$a->courseid}).';
+$string['error_user_not_enrolled'] = 'User (ID {$a->userid}) is not enrolled in course (ID {$a->courseid}).';
+$string['service_create_group'] = 'Creates a group in a course.';
+$string['service_update_group'] = 'Updates a group in a course.';
+$string['service_delete_group'] = 'Deletes a group from a course.';
+$string['service_add_member_to_group'] = 'Adds a user to a group.';
+$string['service_remove_member_from_group'] = 'Removes a user from a group.';
+
+// Choicegroup (group choice) - create / update / delete.
+$string['param_choicegroup_name'] = 'Name of the group choice activity';
+$string['param_choicegroup_groupid'] = 'A group ID to offer as a choice';
+$string['param_choicegroup_groupids'] = 'List of group IDs to offer as choices';
+$string['param_choicegroup_multipleenrollments'] = 'Allow enrolling in multiple groups (1 = yes, 0 = no)';
+$string['param_choicegroup_showresults'] = 'Show results (0 = never, 1 = after answer, 2 = after close, 3 = always)';
+$string['param_choicegroup_allowupdate'] = 'Allow students to change their choice (1 = yes, 0 = no)';
+$string['param_choicegroup_timeopen'] = 'Opening time as Unix timestamp (0 = immediately)';
+$string['param_choicegroup_timeclose'] = 'Closing time as Unix timestamp (0 = no limit)';
+$string['param_cmid_choicegroup'] = 'Course module ID of the group choice activity';
+$string['param_cmid_choicegroup_delete'] = 'Course module ID of the group choice activity to delete';
+$string['return_choicegroupid'] = 'ID of the new group choice activity';
+$string['error_choicegroup_min_groups'] = 'A group choice activity requires at least one group.';
+$string['error_choicegroup_not_in_course'] = 'Group choice (CM ID {$a->cmid}) does not belong to course (ID {$a->courseid}).';
+$string['success_choicegroup_created'] = 'Group choice activity successfully created.';
+$string['success_choicegroup_updated'] = 'Group choice activity successfully updated.';
+$string['success_choicegroup_deleted'] = 'Group choice activity successfully deleted.';
+$string['service_create_choicegroup'] = 'Creates a choicegroup (group choice) activity in a course section.';
+$string['service_update_choicegroup'] = 'Updates a choicegroup (group choice) activity.';
+$string['service_delete_choicegroup'] = 'Deletes a choicegroup (group choice) activity from a course.';
+
+// Universal module delete.
+$string['param_cmid_delete'] = 'Course module ID of the activity to delete';
+$string['error_cm_not_in_course'] = 'Course module (CM ID {$a->cmid}) does not belong to course (ID {$a->courseid}).';
+$string['success_module_deleted'] = 'Activity successfully deleted.';
+$string['service_delete_module'] = 'Deletes any course module by course ID and CM ID.';
