@@ -142,6 +142,17 @@ $string['service_create_choicegroup'] = 'Erstellt eine Gruppenwahl-Aktivität in
 $string['service_update_choicegroup'] = 'Aktualisiert eine Gruppenwahl-Aktivität.';
 $string['service_delete_choicegroup'] = 'Löscht eine Gruppenwahl-Aktivität aus einem Kurs.';
 
+// Label (Textfeld) - erstellen / aktualisieren / löschen.
+$string['param_label_name'] = 'Name des Textfelds (optional; wird aus dem Inhalt abgeleitet, wenn leer)';
+$string['param_label_intro'] = 'Inhalt des Textfelds (HTML erlaubt)';
+$string['param_cmid_label'] = 'Course-Module-ID des Textfeld-Aktivität';
+$string['param_cmid_label_delete'] = 'Course-Module-ID der zu löschenden Textfeld-Aktivität';
+$string['error_label_not_in_course'] = 'Die Textfeld-Aktivität gehört nicht zum angegebenen Kurs.';
+$string['success_label_deleted'] = 'Textfeld-Aktivität erfolgreich gelöscht.';
+$string['service_create_label'] = 'Erstellt ein Textfeld (Label) in einem Kursabschnitt.';
+$string['service_update_label'] = 'Aktualisiert ein Textfeld (Inhalt und/oder Position).';
+$string['service_delete_label'] = 'Löscht ein Textfeld aus einem Kurs.';
+
 // Universelles Modul-Löschen.
 $string['param_cmid_delete'] = 'Course-Module-ID der zu löschenden Aktivität';
 $string['error_cm_not_in_course'] = 'Das Course-Modul (CM-ID {$a->cmid}) gehört nicht zum Kurs (ID {$a->courseid}).';

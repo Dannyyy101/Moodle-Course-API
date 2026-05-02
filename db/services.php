@@ -133,33 +133,56 @@ $functions = [
 
     // Choicegroup (Gruppenwahl) management.
     "local_course_api_create_choicegroup" => [
-        "classname"   => 'local_courseapi\external\create_choicegroup',
-        "methodname"  => "execute",
+        "classname" => 'local_courseapi\external\create_choicegroup',
+        "methodname" => "execute",
         "description" => "Creates a choicegroup (group choice) activity in a course section.",
-        "type"        => "write",
-        "ajax"        => true,
+        "type" => "write",
+        "ajax" => true,
     ],
     "local_course_api_update_choicegroup" => [
-        "classname"   => 'local_courseapi\external\update_choicegroup',
-        "methodname"  => "execute",
+        "classname" => 'local_courseapi\external\update_choicegroup',
+        "methodname" => "execute",
         "description" => "Updates a choicegroup (group choice) activity.",
+        "type" => "write",
+        "ajax" => true,
+    ],
+    "local_course_api_delete_choicegroup" => [
+        "classname" => 'local_courseapi\external\delete_choicegroup',
+        "methodname" => "execute",
+        "description" => "Deletes a choicegroup (group choice) activity from a course.",
+        "type" => "write",
+        "ajax" => true,
+    ],
+
+    // Label (Textfeld) - create / update / delete.
+    "local_course_api_create_label" => [
+        "classname"   => 'local_courseapi\external\create_label',
+        "methodname"  => "execute",
+        "description" => "Creates a label (text field) in a course section.",
         "type"        => "write",
         "ajax"        => true,
     ],
-    "local_course_api_delete_choicegroup" => [
-        "classname"   => 'local_courseapi\external\delete_choicegroup',
+    "local_course_api_update_label" => [
+        "classname"   => 'local_courseapi\external\update_label',
         "methodname"  => "execute",
-        "description" => "Deletes a choicegroup (group choice) activity from a course.",
+        "description" => "Updates a label (text field) activity (content and/or position).",
+        "type"        => "write",
+        "ajax"        => true,
+    ],
+    "local_course_api_delete_label" => [
+        "classname"   => 'local_courseapi\external\delete_label',
+        "methodname"  => "execute",
+        "description" => "Deletes a label (text field) activity from a course.",
         "type"        => "write",
         "ajax"        => true,
     ],
 
     // Universal module delete.
     "local_course_api_delete_module" => [
-        "classname"   => 'local_courseapi\external\delete_module',
-        "methodname"  => "execute",
+        "classname" => 'local_courseapi\external\delete_module',
+        "methodname" => "execute",
         "description" => "Deletes any course module by course ID and CM ID.",
-        "type"        => "write",
-        "ajax"        => true,
+        "type" => "write",
+        "ajax" => true,
     ],
 ];

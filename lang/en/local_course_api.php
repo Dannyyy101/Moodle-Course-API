@@ -142,6 +142,17 @@ $string['service_create_choicegroup'] = 'Creates a choicegroup (group choice) ac
 $string['service_update_choicegroup'] = 'Updates a choicegroup (group choice) activity.';
 $string['service_delete_choicegroup'] = 'Deletes a choicegroup (group choice) activity from a course.';
 
+// Label (text field) - create / update / delete.
+$string['param_label_name'] = 'Label name (optional; derived from content if left empty)';
+$string['param_label_intro'] = 'Label content (HTML allowed)';
+$string['param_cmid_label'] = 'Course module ID of the label activity';
+$string['param_cmid_label_delete'] = 'Course module ID of the label activity to delete';
+$string['error_label_not_in_course'] = 'Label activity does not belong to the given course.';
+$string['success_label_deleted'] = 'Label activity successfully deleted.';
+$string['service_create_label'] = 'Creates a label (text field) in a course section.';
+$string['service_update_label'] = 'Updates a label (text field) activity (content and/or position).';
+$string['service_delete_label'] = 'Deletes a label (text field) activity from a course.';
+
 // Universal module delete.
 $string['param_cmid_delete'] = 'Course module ID of the activity to delete';
 $string['error_cm_not_in_course'] = 'Course module (CM ID {$a->cmid}) does not belong to course (ID {$a->courseid}).';
