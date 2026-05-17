@@ -94,6 +94,11 @@ class create_quiz extends external_api
 
         $quiz->timeopen = $params["timeopen"];
         $quiz->timeclose = $params["timeclose"];
+        $quiz->timelimit = $params["timelimit"];
+        $quiz->attempts = $params["attempts"];
+        $quiz->grademethod = $params["grademethod"];
+        $quiz->questionsperpage = $params["questionsperpage"];
+        $quiz->navmethod = $params["navmethod"];
         $quiz->timecreated = time();
         $quiz->timemodified = time();
 

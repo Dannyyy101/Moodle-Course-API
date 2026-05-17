@@ -2,12 +2,69 @@
 defined('MOODLE_INTERNAL') || die();
 
 $functions = [
+    // GET endpoints.
+    'local_courseapi_get_sections' => [
+        'classname'   => 'local_courseapi\external\get_sections',
+        'methodname'  => 'execute',
+        'description' => 'Returns all sections of a course directly from the database.',
+        'type'        => 'read',
+        'ajax'        => true,
+    ],
     'local_courseapi_get_courses' => [
         'classname' => 'local_courseapi\external\get_courses',
         'methodname' => 'execute',
         'description' => 'Returns a list of courses, optionally filtered by category ID.',
         'type' => 'read',
         'ajax' => true,
+    ],
+    'local_courseapi_get_quiz' => [
+        'classname'   => 'local_courseapi\external\get_quiz',
+        'methodname'  => 'execute',
+        'description' => 'Returns quiz details by course ID and quiz instance ID.',
+        'type'        => 'read',
+        'ajax'        => true,
+    ],
+    'local_courseapi_get_assignment' => [
+        'classname'   => 'local_courseapi\external\get_assignment',
+        'methodname'  => 'execute',
+        'description' => 'Returns assignment details by course ID and CM ID.',
+        'type'        => 'read',
+        'ajax'        => true,
+    ],
+    'local_courseapi_get_choice' => [
+        'classname'   => 'local_courseapi\external\get_choice',
+        'methodname'  => 'execute',
+        'description' => 'Returns choice activity details by course ID and CM ID.',
+        'type'        => 'read',
+        'ajax'        => true,
+    ],
+    'local_courseapi_get_label' => [
+        'classname'   => 'local_courseapi\external\get_label',
+        'methodname'  => 'execute',
+        'description' => 'Returns label details by course ID and CM ID.',
+        'type'        => 'read',
+        'ajax'        => true,
+    ],
+    'local_courseapi_get_choicegroup' => [
+        'classname'   => 'local_courseapi\external\get_choicegroup',
+        'methodname'  => 'execute',
+        'description' => 'Returns group choice (choicegroup) details by course ID and CM ID.',
+        'type'        => 'read',
+        'ajax'        => true,
+    ],
+    'local_courseapi_get_group' => [
+        'classname'   => 'local_courseapi\external\get_group',
+        'methodname'  => 'execute',
+        'description' => 'Returns group details by course ID and group ID.',
+        'type'        => 'read',
+        'ajax'        => true,
+    ],
+    'local_courseapi_get_group_members' => [
+        'classname'   => 'local_courseapi\external\get_group_members',
+        'methodname'  => 'execute',
+        'description' => 'Returns user IDs of all members of a group.',
+        'type'        => 'read',
+        'ajax'        => true,
     ],
     'local_courseapi_add_choice_to_section' => [
         'classname' => 'local_courseapi\external\add_choice_to_section',

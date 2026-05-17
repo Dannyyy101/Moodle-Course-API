@@ -153,6 +153,15 @@ $string['service_create_label'] = 'Creates a label (text field) in a course sect
 $string['service_update_label'] = 'Updates a label (text field) activity (content and/or position).';
 $string['service_delete_label'] = 'Deletes a label (text field) activity from a course.';
 
+// GET endpoints.
+$string['service_get_quiz']          = 'Returns quiz details by course ID and quiz instance ID.';
+$string['service_get_assignment']    = 'Returns assignment details by course ID and CM ID.';
+$string['service_get_choice']        = 'Returns choice activity details by course ID and CM ID.';
+$string['service_get_label']         = 'Returns label details by course ID and CM ID.';
+$string['service_get_choicegroup']   = 'Returns group choice details by course ID and CM ID.';
+$string['service_get_group']         = 'Returns group details by course ID and group ID.';
+$string['service_get_group_members'] = 'Returns user IDs of all members of a group.';
+
 // Universal module delete.
 $string['param_cmid_delete'] = 'Course module ID of the activity to delete';
 $string['error_cm_not_in_course'] = 'Course module (CM ID {$a->cmid}) does not belong to course (ID {$a->courseid}).';
