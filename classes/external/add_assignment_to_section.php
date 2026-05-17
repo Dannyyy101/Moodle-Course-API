@@ -124,6 +124,34 @@ class add_assignment_to_section extends external_api
         // G. course_modules mit der echten Instanz-ID aktualisieren
         $DB->set_field('course_modules', 'instance', $assignid, ['id' => $cmid]);
 
+        // Explicitly persist file-submission plugin configs because assign_add_instance
+        // does not reliably call save_settings when invoked without a form object.
+        if ($enableFile) {
+            $upsert_plugin_config = function(string $name, $value) use ($DB, $assignid): void {
+                $existing = $DB->get_record('assign_plugin_config', [
+                    'assignment' => $assignid,
+                    'plugin'     => 'file',
+                    'subtype'    => 'assignsubmission',
+                    'name'       => $name,
+                ]);
+                if ($existing) {
+                    $existing->value = $value;
+                    $DB->update_record('assign_plugin_config', $existing);
+                } else {
+                    $DB->insert_record('assign_plugin_config', (object)[
+                        'assignment' => $assignid,
+                        'plugin'     => 'file',
+                        'subtype'    => 'assignsubmission',
+                        'name'       => $name,
+                        'value'      => $value,
+                    ]);
+                }
+            };
+            $upsert_plugin_config('enabled', 1);
+            $upsert_plugin_config('maxfilesubmissions', $params['maxfilesubmissions']);
+            $upsert_plugin_config('maxsizebytes', $params['maxbytes']);
+        }
+
         // H. Modul zum Abschnitt hinzufügen und Cache aktualisieren
         \course_add_cm_to_section($course->id, $cmid, $params['sectionnum']);
 
