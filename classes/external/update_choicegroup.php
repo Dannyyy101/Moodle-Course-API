@@ -122,7 +122,20 @@ class update_choicegroup extends external_api
         $beforecm           = null;
 
         if (!empty($params['previousElementId'])) {
-            $beforecm     = get_coursemodule_from_id('', $params['previousElementId'], $course->id, false, MUST_EXIST);
+            // moveto_module places $cm *before* $beforecm, so we need the element
+            // that comes after previousElementId in the section sequence.
+            $target_section_for_seq = $DB->get_record('course_sections', [
+                'section' => $target_section_num,
+                'course'  => $course->id,
+            ], 'sequence', MUST_EXIST);
+            $sequence = array_filter(explode(',', $target_section_for_seq->sequence));
+            $pos      = array_search((string) $params['previousElementId'], array_values($sequence));
+            if ($pos !== false && isset(array_values($sequence)[$pos + 1])) {
+                $next_cmid = (int) array_values($sequence)[$pos + 1];
+                $beforecm  = get_coursemodule_from_id('', $next_cmid, $course->id, false, MUST_EXIST);
+            } else {
+                $beforecm = null; // append at end of section
+            }
             $needs_moving = true;
         }
 

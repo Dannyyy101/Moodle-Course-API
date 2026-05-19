@@ -114,16 +114,22 @@ class create_quiz extends external_api
         // 6. Zum Schluss: Das Modul sichtbar in den Themen-Abschnitt einhängen
         \course_add_cm_to_section($course->id, $cmid, $params["section"]);
 
-        // 7. Position innerhalb der Sektion bestimmen (vor einem bestimmten Element)
         if (!empty($params['previousElementId'])) {
-            $createdcm = get_coursemodule_from_id('', $cmid, $course->id, false, MUST_EXIST);
-            $beforecm = get_coursemodule_from_id('', $params['previousElementId'], $course->id, false, MUST_EXIST);
-
+            $createdcm      = get_coursemodule_from_id('', $cmid, $course->id, false, MUST_EXIST);
             $target_section = $DB->get_record('course_sections', [
                 'section' => $params['section'],
-                'course' => $course->id,
+                'course'  => $course->id,
             ], '*', MUST_EXIST);
-
+            $sequence = array_values(array_filter(
+                explode(',', $target_section->sequence),
+                fn($id) => trim($id) !== '' && (int)$id !== $cmid
+            ));
+            $pos = array_search((string) $params['previousElementId'], $sequence);
+            if ($pos !== false && isset($sequence[$pos + 1])) {
+                $beforecm = get_coursemodule_from_id('', (int)$sequence[$pos + 1], $course->id, false, MUST_EXIST);
+            } else {
+                $beforecm = null;
+            }
             moveto_module($createdcm, $target_section, $beforecm);
         }
 

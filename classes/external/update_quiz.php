@@ -80,10 +80,21 @@ class update_quiz extends external_api
         $needs_moving = false;
         $beforecm = null;
 
-        // Prüfen, ob eine spezifische Position (vor einem anderen Element) gewünscht ist
         if (!empty($params['previousElementId'])) {
-            // Lade das Objekt des Elements, vor das wir uns schieben wollen
-            $beforecm = get_coursemodule_from_id('', $params['previousElementId'], $course->id, false, MUST_EXIST);
+            $section_for_seq = $DB->get_record('course_sections', [
+                'section' => $target_section_num,
+                'course'  => $course->id,
+            ], 'sequence', MUST_EXIST);
+            $sequence = array_values(array_filter(
+                explode(',', $section_for_seq->sequence),
+                fn($id) => trim($id) !== '' && (int)$id !== $cm->id
+            ));
+            $pos = array_search((string) $params['previousElementId'], $sequence);
+            if ($pos !== false && isset($sequence[$pos + 1])) {
+                $beforecm = get_coursemodule_from_id('', (int)$sequence[$pos + 1], $course->id, false, MUST_EXIST);
+            } else {
+                $beforecm = null;
+            }
             $needs_moving = true;
         }
 

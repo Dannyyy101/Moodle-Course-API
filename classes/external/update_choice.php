@@ -84,7 +84,20 @@ class update_choice extends external_api
         $beforecm = null;
 
         if (!empty($params['previousElementId'])) {
-            $beforecm = get_coursemodule_from_id('', $params['previousElementId'], $course->id, false, MUST_EXIST);
+            $section_for_seq = $DB->get_record('course_sections', [
+                'section' => $target_section_num,
+                'course'  => $course->id,
+            ], 'sequence', MUST_EXIST);
+            $sequence = array_values(array_filter(
+                explode(',', $section_for_seq->sequence),
+                fn($id) => trim($id) !== '' && (int)$id !== $cm->id
+            ));
+            $pos = array_search((string) $params['previousElementId'], $sequence);
+            if ($pos !== false && isset($sequence[$pos + 1])) {
+                $beforecm = get_coursemodule_from_id('', (int)$sequence[$pos + 1], $course->id, false, MUST_EXIST);
+            } else {
+                $beforecm = null;
+            }
             $needs_moving = true;
         }
 
@@ -103,6 +116,9 @@ class update_choice extends external_api
         }
 
         // Update choice fields.
+        // choice_update_instance() internally does $choice->id = $choice->instance,
+        // so we must set instance to the real choice record ID before calling it.
+        $choice->instance = $choice->id;
         $choice->name = $params['name'];
         $choice->intro = $params['intro'];
         $choice->introformat = FORMAT_HTML;

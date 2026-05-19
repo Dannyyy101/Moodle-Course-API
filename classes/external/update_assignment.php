@@ -85,7 +85,20 @@ class update_assignment extends external_api
         $beforecm = null;
 
         if (!empty($params['previousElementId'])) {
-            $beforecm = get_coursemodule_from_id('', $params['previousElementId'], $course->id, false, MUST_EXIST);
+            $section_for_seq = $DB->get_record('course_sections', [
+                'section' => $target_section_num,
+                'course'  => $course->id,
+            ], 'sequence', MUST_EXIST);
+            $sequence = array_values(array_filter(
+                explode(',', $section_for_seq->sequence),
+                fn($id) => trim($id) !== '' && (int)$id !== $cm->id
+            ));
+            $pos = array_search((string) $params['previousElementId'], $sequence);
+            if ($pos !== false && isset($sequence[$pos + 1])) {
+                $beforecm = get_coursemodule_from_id('', (int)$sequence[$pos + 1], $course->id, false, MUST_EXIST);
+            } else {
+                $beforecm = null;
+            }
             $needs_moving = true;
         }
 
@@ -109,6 +122,9 @@ class update_assignment extends external_api
         $enableFile = (int) in_array('file', $types);
 
         // Update assignment fields.
+        // assign_update_instance() internally does $data->id = $data->instance,
+        // so we must set instance to the real record ID before calling it.
+        $assign->instance = $assign->id;
         $assign->name = $params['name'];
         $assign->intro = $params['intro'];
         $assign->introformat = FORMAT_HTML;
