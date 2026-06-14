@@ -77,6 +77,10 @@ $string['param_question_choices'] = 'JSON-Payload mit questionText und choices-A
 $string['param_question_page'] = 'Seitennummer, auf der die Frage eingefügt werden soll (0 = ans Ende anhängen)';
 $string['param_question_slot'] = 'Ziel-Slot-Position (1-basiert). 0 = aktuelle Position beibehalten.';
 $string['param_question_page_target'] = 'Ziel-Seitennummer (1-basiert). 0 = aktuelle Seite beibehalten.';
+$string['param_question_text'] = 'Der HTML-Text der Frage, der dem Teilnehmer angezeigt wird';
+$string['param_question_choice_answer'] = 'Der Antworttext einer Auswahlmöglichkeit (HTML erlaubt)';
+$string['param_question_choice_grade'] = 'Der Bewertungsanteil einer Auswahlmöglichkeit (1.0 = volle Punktzahl, 0.0 = falsch)';
+$string['param_question_choice_feedback'] = 'Das Feedback zu einer Auswahlmöglichkeit (HTML erlaubt)';
 $string['param_cmid_assign'] = 'Course-Module-ID der Aufgabe';
 $string['param_cmid_assign_delete'] = 'Course-Module-ID der zu löschenden Aufgabe';
 $string['param_cmid_choice'] = 'Course-Module-ID der Choice-Aktivität';
@@ -152,6 +156,18 @@ $string['success_label_deleted'] = 'Textfeld-Aktivität erfolgreich gelöscht.';
 $string['service_create_label'] = 'Erstellt ein Textfeld (Label) in einem Kursabschnitt.';
 $string['service_update_label'] = 'Aktualisiert ein Textfeld (Inhalt und/oder Position).';
 $string['service_delete_label'] = 'Löscht ein Textfeld aus einem Kurs.';
+
+// Datei-Ressource (Einzeldatei-Aktivität "resource").
+$string['param_cmid_resource'] = 'Course-Module-ID der Datei-Ressourcen-Aktivität';
+$string['param_resource_name'] = 'Anzeigename der Datei-Ressourcen-Aktivität';
+$string['param_resource_filename'] = 'Name der gespeicherten Datei';
+$string['param_resource_filesize'] = 'Größe der gespeicherten Datei in Bytes';
+$string['param_resource_contenthash'] = 'SHA-1-Inhaltshash der gespeicherten Datei (Moodle-File-Storage-Hash)';
+$string['return_found'] = 'Ob die Aktivität gefunden wurde (false, wenn sie gelöscht wurde)';
+
+// GET-Endpunkte.
+$string['service_get_question'] = 'Gibt Fragendetails (multichoice) anhand von Kurs-ID, Quiz-ID und Fragen-ID zurück.';
+$string['service_get_resource_file'] = 'Gibt die gespeicherte Datei (Name, Größe, SHA-1-Inhaltshash) einer Ressourcen-Aktivität anhand von Kurs-ID und CM-ID zurück.';
 
 // Universelles Modul-Löschen.
 $string['param_cmid_delete'] = 'Course-Module-ID der zu löschenden Aktivität';

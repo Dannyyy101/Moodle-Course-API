@@ -77,6 +77,10 @@ $string['param_question_choices'] = 'JSON payload with questionText and choices 
 $string['param_question_page'] = 'Page number to insert the question on (0 = append to end)';
 $string['param_question_slot'] = 'Target slot position (1-based). 0 = keep current position.';
 $string['param_question_page_target'] = 'Target page number (1-based). 0 = keep current page.';
+$string['param_question_text'] = 'The HTML text of the question shown to the student';
+$string['param_question_choice_answer'] = 'The answer text of a choice (HTML allowed)';
+$string['param_question_choice_grade'] = 'The grade fraction of a choice (1.0 = full credit, 0.0 = incorrect)';
+$string['param_question_choice_feedback'] = 'The feedback for a choice (HTML allowed)';
 $string['param_cmid_assign'] = 'Course module ID of the assignment';
 $string['param_cmid_assign_delete'] = 'Course module ID of the assignment to delete';
 $string['param_cmid_choice'] = 'Course module ID of the choice activity';
@@ -153,8 +157,18 @@ $string['service_create_label'] = 'Creates a label (text field) in a course sect
 $string['service_update_label'] = 'Updates a label (text field) activity (content and/or position).';
 $string['service_delete_label'] = 'Deletes a label (text field) activity from a course.';
 
+// Resource file (single-file resource activity).
+$string['param_cmid_resource'] = 'Course module ID of the file resource activity';
+$string['param_resource_name'] = 'Display name of the file resource activity';
+$string['param_resource_filename'] = 'Name of the stored file';
+$string['param_resource_filesize'] = 'Size of the stored file in bytes';
+$string['param_resource_contenthash'] = 'SHA-1 content hash of the stored file (Moodle file storage hash)';
+$string['return_found'] = 'Whether the activity was found (false if it was deleted)';
+
 // GET endpoints.
 $string['service_get_quiz']          = 'Returns quiz details by course ID and quiz instance ID.';
+$string['service_get_question']      = 'Returns question details (multichoice) by course ID, quiz ID and question ID.';
+$string['service_get_resource_file'] = 'Returns the stored file (name, size, SHA-1 content hash) of a resource activity by course ID and CM ID.';
 $string['service_get_assignment']    = 'Returns assignment details by course ID and CM ID.';
 $string['service_get_choice']        = 'Returns choice activity details by course ID and CM ID.';
 $string['service_get_label']         = 'Returns label details by course ID and CM ID.';

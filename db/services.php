@@ -24,6 +24,20 @@ $functions = [
         'type'        => 'read',
         'ajax'        => true,
     ],
+    'local_courseapi_get_question' => [
+        'classname'   => 'local_courseapi\external\get_question',
+        'methodname'  => 'execute',
+        'description' => 'Returns question details (multichoice) by course ID, quiz ID and question ID.',
+        'type'        => 'read',
+        'ajax'        => true,
+    ],
+    'local_courseapi_get_resource_file' => [
+        'classname'   => 'local_courseapi\external\get_resource_file',
+        'methodname'  => 'execute',
+        'description' => 'Returns the stored file (name, size, SHA-1 content hash) of a resource activity by course ID and CM ID.',
+        'type'        => 'read',
+        'ajax'        => true,
+    ],
     'local_courseapi_get_assignment' => [
         'classname'   => 'local_courseapi\external\get_assignment',
         'methodname'  => 'execute',
